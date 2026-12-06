@@ -1,4 +1,15 @@
 # Engagement scope: target domain suffixes (one per line). Every subdomain is allowed,
 # so newly discovered assets keep working. Edit per engagement, then:
-#   docker compose restart egress-guard
-# example.com
+#   docker compose -f docker-compose.yml -f docker-compose.egress.yml restart egress-guard
+#
+# Endpoints this deployment's panel legitimately needs outbound (LLM model calls
+# stay in the panel, so they traverse this filter):
+#   - api.deepseek.com: the OpenAI-compatible LLM provider (deepseek-reasoner,
+#     ARTEX_LLM_BASE_URL / llm_profiles). Also kept in base-domains.txt.
+# The ollama bridge (llm_profiles #2, http://host.docker.internal:11435/v1)
+# needs no entry: host.docker.internal resolves to the host (172.17.0.1), and
+# container-to-host traffic goes through the host INPUT chain, not DOCKER-USER.
+# Worker/egress-proxy task containers run on their own task networks and are not
+# filtered by this overlay. Regenerate from operator-approved task scope with
+# egress-guard/export-scope.sh once an engagement is active.
+api.deepseek.com
