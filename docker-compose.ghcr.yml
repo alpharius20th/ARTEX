@@ -95,7 +95,7 @@ services:
       ARTEX_RUNNER_TOKEN: ${ARTEX_RUNNER_TOKEN:?Please set ARTEX_RUNNER_TOKEN in .env}
     ports:
       - "${ARTEX_BIND_ADDR:-127.0.0.1}:8787:8787"
-      - "127.0.0.1:8788:8788"
+      - "127.0.0.1:8789:8788"  # host 8788 = prowl gateway; aux remapped
     volumes:
       - ./data:/app/data
       - ./keys:/app/keys
